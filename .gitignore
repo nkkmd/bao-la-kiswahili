@@ -1,0 +1,17 @@
+# Local dependencies and deployment credentials
+node_modules/
+.wrangler/
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+*.pem
+*.key
+# Generated outputs and local editor files
+dist/
+coverage/
+playwright-report/
+test-results/
+__pycache__/
+*.pyc
+.DS_Store

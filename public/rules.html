@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-PDFFMB59');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="#172c2b" name="theme-color"/>
+<meta content="Learn the Bao la Kiswahili rules used in this game with diagrams: board setup, sowing, captures, namua, mtaji and nyumba. Available in English and Japanese." data-ja-content="図解で学ぶバオのルール。このゲームが採用する初期配置、種まき、捕獲、namua、mtaji、nyumbaを日本語・英語で説明します。" name="description"/>
+<link href="https://bao-la-kiswahili.cultivationdata.net/rules" rel="canonical"/>
+<link href="./icon.svg" rel="icon" type="image/svg+xml"/>
+<link href="./style.css" rel="stylesheet"/>
+<link href="./rules.css" rel="stylesheet"/>
+<title data-ja="はじめてのバオ | Bao la Kiswahili">Quick start | Bao la Kiswahili</title>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe height="0" src="https://www.googletagmanager.com/ns.html?id=GTM-PDFFMB59" style="display:none;visibility:hidden" width="0"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<main class="game-shell rules-page" id="top">
+<div class="rules-topbar">
+<a data-ja="← ゲームを開く" data-locale-link="" href="./">← Open game</a>
+<nav aria-label="Language / 言語" class="language-nav">
+<a data-language="ja" href="?lang=ja" hreflang="ja" lang="ja">日本語</a>
+<a data-language="en" href="?lang=en" hreflang="en" lang="en">English</a>
+</nav>
+</div>
+<header class="rules-hero">
+<span class="rules-eyebrow" data-ja="BAO LA KISWAHILI · 図解ルール">BAO LA KISWAHILI · ILLUSTRATED RULES</span>
+<h1><span data-ja="はじめてのバオ">Your first game of Bao</span></h1>
+<p class="rules-lead" data-ja="まずは盤と石の動かし方を覚えましょう。ゲームが合法な手を表示し、種まきを自動で進めます。細かな条件は詳細ルールガイドで確認できます。">Learn the board and the basic moves. The game shows legal choices and sows automatically. Follow the detailed guide whenever you want to learn more.</p>
+<ul class="rules-quick">
+<li>
+<strong data-ja="2人">2 players</strong>
+<span data-ja="1つの盤で向かい合う">One board, two sides</span>
+</li>
+<li>
+<strong data-ja="64個">64 pieces</strong>
+<span data-ja="自分の2列で石を蒔く">Sow within your own two rows</span>
+</li>
+<li>
+<strong data-ja="2段階">2 phases</strong>
+<span data-ja="namua → mtaji">Namua → Mtaji</span>
+</li>
+</ul>
+<p class="rules-baseline" data-ja="採用基準：v0.2.0・takasia対応。このゲームの実装に沿った図解です。">Rules used here: v0.2.0 with takasia. An illustrated guide to this implementation.</p>
+<p class="rule-note"><a data-ja="詳しく知りたい方へ：詳細ルールガイド →" data-locale-link="" href="./rules/complete">Explore the detailed rules →</a></p></header>
+<nav aria-labelledby="contents-title" class="rules-toc" id="contents">
+<h2 data-ja="知りたいところから読む" id="contents-title">Find what you need</h2>
+<ol>
+<li>
+<a data-ja="何を目指すゲーム？" href="#goal">What are you trying to do?</a>
+</li>
+<li>
+<a data-ja="盤の見方を覚える" href="#board">Read the board</a>
+</li>
+<li>
+<a data-ja="初期配置と対局の流れ" href="#setup">Set up the pieces</a>
+</li>
+<li>
+<a data-ja="種まき・連続種まき・停止" href="#sowing">Sow, continue, stop</a>
+</li>
+<li>
+<a data-ja="namua：手元の1個から始める" href="#namua">Namua: use a piece from hand</a>
+</li>
+<li>
+<a data-ja="捕獲と入口の選び方" href="#capture">Capture and choose an entry side</a>
+</li>
+<li>
+<a data-ja="mtaji：盤上の石だけで進める" href="#mtaji">Mtaji: play from the board</a>
+</li>
+<li>
+<a data-ja="nyumba：家の特別な扱い" href="#nyumba">Nyumba: the house</a>
+</li>
+<li>
+<a data-ja="takasia：次の1手だけの制約" href="#takasia">Takasia: a one-turn restriction</a>
+</li>
+<li>
+<a data-ja="ゲーム画面の操作と表示" href="#controls">Use the game screen</a>
+</li>
+<li>
+<a data-ja="このゲームの採用範囲と出典" href="#rules-used">Rules used here and sources</a>
+</li>
+</ol>
+</nav>
+<section aria-labelledby="goal-title" class="rules-section" id="goal"><span class="section-number">01</span><h2 data-ja="何を目指すゲーム？" id="goal-title">What are you trying to do?</h2><p data-ja="バオ（Bao la Kiswahili）は、64個のkete（石）を使う2人用のマンカラ系ゲームです。自分の2列で石を動かし、相手の前列から石を捕獲します。">Bao la Kiswahili is a two-player mancala game played with 64 kete (seeds or pieces). You move pieces around your own two rows and capture pieces from the opponent’s front row.</p><div class="rules-columns">
+<div class="rules-card">
+<h3 data-ja="相手の前列を空にする">Empty the opponent’s front row</h3>
+<p data-ja="相手の前列8穴がすべて空になれば勝利です。捕獲の途中でも、その時点で対局が終わります。">If all eight pits in the opponent’s front row become empty, you win—even during a move.</p>
+</div>
+<div class="rules-card">
+<h3 data-ja="相手の合法手をなくす">Leave the opponent without a move</h3>
+<p data-ja="相手が手番に合法な着手をできなくなっても勝利です。「捕獲できない」だけなら、捕獲しない手で続けられる場合があります。">You also win if the opponent has no legal move on their turn. Having no capture is different: a non-capturing move may still be available.</p>
+</div>
+</div><a class="back-to-top" data-ja="条件・例外を詳しく読む →" data-locale-link="" href="./rules/complete#goal">Read the full conditions and examples →</a><a class="back-to-top" data-ja="目次へ戻る ↑" href="#contents">Back to contents ↑</a></section>
+<section aria-labelledby="board-title" class="rules-section" id="board"><span class="section-number">02</span><h2 data-ja="盤の見方を覚える" id="board-title">Read the board</h2><p data-ja="盤は4列×8穴です。各プレイヤーは手前の2列を使います。盤の中央で向かい合う列が「前列」、外側の列が「後列」です。">The board has four rows of eight pits. Each player uses the two rows nearest them. The front rows face each other in the middle; the back rows are on the outside.</p><figure>
+<img alt="Rows from top to bottom: b8 to b1, a8 to a1, A1 to A8, B1 to B8. A5 and a5 are square houses." data-ja-alt="上からb8〜b1、a8〜a1、A1〜A8、B1〜B8。A5とa5は四角い家の穴です。" decoding="async" height="410" loading="lazy" src="./assets/rules/board-overview.svg" width="660"/>
+<figcaption>
+<span data-ja="SouthはA列（前列）とB列（後列）、Northはa列（前列）とb列（後列）を使います。緑の帯が前列です。">South uses A (front) and B (back). North uses a (front) and b (back). The green bands are the front rows.</span>
+</figcaption>
+<a aria-label="Enlarge: South uses A (front) and B (back). North uses a (front) and b (back). The green bands are the front rows." class="figure-zoom" data-ja-aria-label="図を拡大：SouthはA列（前列）とB列（後列）、Northはa列（前列）とb列（後列）を使います。緑の帯が前列です。" href="./assets/rules/board-overview.svg" rel="noopener noreferrer" target="_blank">
+<span data-ja="図を拡大 ↗">Enlarge diagram ↗</span>
+</a>
+</figure><a class="back-to-top" data-ja="条件・例外を詳しく読む →" data-locale-link="" href="./rules/complete#board">Read the full conditions and examples →</a><a class="back-to-top" data-ja="目次へ戻る ↑" href="#contents">Back to contents ↑</a></section>
+<section aria-labelledby="setup-title" class="rules-section" id="setup"><span class="section-number">03</span><h2 data-ja="初期配置と対局の流れ" id="setup-title">Set up the pieces</h2><figure>
+<img alt="A5 and a5 hold 6 each; A6, A7, a6, a7 hold 2 each; all other pits are empty." data-ja-alt="A5・a5に6個、A6・A7・a6・a7に2個ずつ。他の穴は空です。" decoding="async" height="410" loading="lazy" src="./assets/rules/initial-setup.svg" width="660"/>
+<figcaption>
+<span data-ja="各側は盤上10個＋手元22個＝32個。両者で64個です。ゲームでは自動で配置されます。">Each player starts with 10 pieces on the board and 22 in hand: 32 each, 64 altogether. The game sets this up for you.</span>
+</figcaption>
+<a aria-label="Enlarge: Each player starts with 10 pieces on the board and 22 in hand: 32 each, 64 altogether. The game sets this up for you." class="figure-zoom" data-ja-aria-label="図を拡大：各側は盤上10個＋手元22個＝32個。両者で64個です。ゲームでは自動で配置されます。" href="./assets/rules/initial-setup.svg" rel="noopener noreferrer" target="_blank">
+<span data-ja="図を拡大 ↗">Enlarge diagram ↗</span>
+</a>
+</figure><a class="back-to-top" data-ja="条件・例外を詳しく読む →" data-locale-link="" href="./rules/complete#setup">Read the full conditions and examples →</a><a class="back-to-top" data-ja="目次へ戻る ↑" href="#contents">Back to contents ↑</a></section>
+<section aria-labelledby="sowing-title" class="rules-section" id="sowing"><span class="section-number">04</span><h2 data-ja="種まき・連続種まき・停止" id="sowing-title">Sow, continue, stop</h2><p data-ja="「種まき」は、所定の石を取り上げ、進行方向に沿って1穴に1個ずつ置く操作です。自分の2列だけを巡り、前列の端から後列へ、後列の端から前列へ戻ります。">To sow, lift the required pieces and drop one into each successive pit. Stay within your own two rows: at the end of the front row, turn into the back row, then return at the other end.</p><p data-ja="次の図は、mtajiで捕獲しない手の例です。Southの2列だけを表示しています。RIGHTは前列を右へ、後列を左へ巡る向きで、LEFTはその逆です。">The example below is a non-capturing mtaji move. Only South’s two rows are shown. RIGHT travels rightward along the front row and leftward along the back row; LEFT follows the reverse route.</p><figure>
+<img alt="A3 holds 3 and A6 holds 2. Arrows lead from A3 through A4 and A5 to A6." data-ja-alt="A3に3個、A6に2個。矢印はA3からA4・A5を経てA6へ進みます。" decoding="async" height="260" loading="lazy" src="./assets/rules/sowing-before.svg" width="660"/>
+<figcaption>
+<span data-ja="① A3の3個をすべて取り、A4・A5・A6へ1個ずつ。最初の1個は取り上げた穴の次へ置きます。">① Lift all 3 pieces from A3. Put one each in A4, A5 and A6. The first piece goes into the next pit, not back into A3.</span>
+</figcaption>
+<a aria-label="Enlarge: ① Lift all 3 pieces from A3. Put one each in A4, A5 and A6. The first piece goes into the next pit, not back into A3." class="figure-zoom" data-ja-aria-label="図を拡大：① A3の3個をすべて取り、A4・A5・A6へ1個ずつ。最初の1個は取り上げた穴の次へ置きます。" href="./assets/rules/sowing-before.svg" rel="noopener noreferrer" target="_blank">
+<span data-ja="図を拡大 ↗">Enlarge diagram ↗</span>
+</a>
+</figure><figure>
+<img alt="A4 and A5 now hold 1 each. A6 holds 3. Arrows continue through A7 and A8 into B8." data-ja-alt="A4・A5に1個ずつ、A6に3個。矢印はA7・A8から後列B8へ続きます。" decoding="async" height="260" loading="lazy" src="./assets/rules/sowing-relay.svg" width="660"/>
+<figcaption>
+<span data-ja="② 最後の1個が石のあったA6へ入り、3個になります。全3個を取り、同じ向きのA7・A8・B8へ続けて蒔きます。これが連続種まきです。">② The last piece lands in occupied A6, making 3. Lift all 3 and continue in the same direction: A7, A8, B8. This is relay sowing.</span>
+</figcaption>
+<a aria-label="Enlarge: ② The last piece lands in occupied A6, making 3. Lift all 3 and continue in the same direction: A7, A8, B8. This is relay sowing." class="figure-zoom" data-ja-aria-label="図を拡大：② 最後の1個が石のあったA6へ入り、3個になります。全3個を取り、同じ向きのA7・A8・B8へ続けて蒔きます。これが連続種まきです。" href="./assets/rules/sowing-relay.svg" rel="noopener noreferrer" target="_blank">
+<span data-ja="図を拡大 ↗">Enlarge diagram ↗</span>
+</a>
+</figure><figure>
+<img alt="A4, A5, A7, A8 and B8 each hold 1; A3 and A6 are empty. B8 is highlighted." data-ja-alt="A4・A5・A7・A8・B8に1個ずつ。A3・A6は空。最後のB8を強調しています。" decoding="async" height="260" loading="lazy" src="./assets/rules/sowing-stop.svg" width="660"/>
+<figcaption>
+<span data-ja="③ 最後の石が入る前のB8は空でした。1個だけになったので、この手は終了し、相手の手番です。">③ B8 was empty before the last piece arrived. It now holds 1, so this move ends and the opponent takes a turn.</span>
+</figcaption>
+<a aria-label="Enlarge: ③ B8 was empty before the last piece arrived. It now holds 1, so this move ends and the opponent takes a turn." class="figure-zoom" data-ja-aria-label="図を拡大：③ 最後の石が入る前のB8は空でした。1個だけになったので、この手は終了し、相手の手番です。" href="./assets/rules/sowing-stop.svg" rel="noopener noreferrer" target="_blank">
+<span data-ja="図を拡大 ↗">Enlarge diagram ↗</span>
+</a>
+</figure><a class="back-to-top" data-ja="条件・例外を詳しく読む →" data-locale-link="" href="./rules/complete#sowing">Read the full conditions and examples →</a><a class="back-to-top" data-ja="目次へ戻る ↑" href="#contents">Back to contents ↑</a></section>
+<section aria-labelledby="namua-title" class="rules-section" id="namua"><span class="section-number">05</span><h2 data-ja="namua：手元の1個から始める" id="namua-title">Namua: use a piece from hand</h2><p data-ja="自分の前列で石のある穴と、その真向かいの相手前列で石のある穴を探します。組が1つでもあれば捕獲が義務です。自分の穴に手元から1個加え、向かいの相手穴の全石を取ります。">Find an occupied pit in your front row facing an occupied pit in the opponent’s front row. If any such pair exists, you must choose a capture. Add one piece from hand to your pit, then take every piece from the facing opponent pit.</p><p data-ja="捕獲できないときは、ゲームが示す合法な候補から、捕獲しない手（takata）を選びます。">If you cannot capture, choose a non-capturing move (takata) from the legal choices shown by the game.</p><a class="back-to-top" data-ja="条件・例外を詳しく読む →" data-locale-link="" href="./rules/complete#namua">Read the full conditions and examples →</a><a class="back-to-top" data-ja="目次へ戻る ↑" href="#contents">Back to contents ↑</a></section>
+<section aria-labelledby="capture-title" class="rules-section" id="capture"><span class="section-number">06</span><h2 data-ja="捕獲と入口の選び方" id="capture-title">Capture and choose an entry side</h2><p data-ja="捕獲した石は、相手の前列から自分側へ移します。最初の1個は選んだkichwa（前列の端の穴）そのものへ入れ、前列の内側へ向かって蒔きます。捕獲に使った自分の穴にある石は、そのまま残ります。">Captured pieces move from the opponent’s front row to your side. Place the first captured piece in the chosen kichwa (front-row end pit) itself, then continue inward along your front row. Your capturing pit keeps the pieces already in it.</p><figure>
+<img alt="Before the move: South A4 has 2; North a5 has 3 and a1 has 1." data-ja-alt="開始前：SouthのA4に2個、Northのa5に3個、a1に1個。" decoding="async" height="260" loading="lazy" src="./assets/rules/capture-before.svg" width="660"/>
+<figcaption>
+<span data-ja="① A4に2個、向かいのa5に3個。手元からA4へ1個加え、3個にします。">① A4 holds 2 and the facing a5 holds 3. Add one piece from your hand to A4, making 3.</span>
+</figcaption>
+<a aria-label="Enlarge: ① A4 holds 2 and the facing a5 holds 3. Add one piece from your hand to A4, making 3." class="figure-zoom" data-ja-aria-label="図を拡大：① A4に2個、向かいのa5に3個。手元からA4へ1個加え、3個にします。" href="./assets/rules/capture-before.svg" rel="noopener noreferrer" target="_blank">
+<span data-ja="図を拡大 ↗">Enlarge diagram ↗</span>
+</a>
+</figure><a class="back-to-top" data-ja="条件・例外を詳しく読む →" data-locale-link="" href="./rules/complete#capture">Read the full conditions and examples →</a><a class="back-to-top" data-ja="目次へ戻る ↑" href="#contents">Back to contents ↑</a></section>
+<section aria-labelledby="mtaji-title" class="rules-section" id="mtaji"><span class="section-number">07</span><h2 data-ja="mtaji：盤上の石だけで進める" id="mtaji-title">Mtaji: play from the board</h2><p data-ja="両者の手元は空です。石を追加せず、合法な開始穴から2個以上の石をすべて取り上げ、次の穴から蒔きます。捕獲できる手があれば、引き続き捕獲が義務です。">Both hands are now empty. Do not add a piece. Choose a legal starting pit with at least 2 pieces, lift all of them, and sow from the next pit. Capture remains compulsory whenever a capturing move exists.</p><a class="back-to-top" data-ja="条件・例外を詳しく読む →" data-locale-link="" href="./rules/complete#mtaji">Read the full conditions and examples →</a><a class="back-to-top" data-ja="目次へ戻る ↑" href="#contents">Back to contents ↑</a></section>
+<section aria-labelledby="nyumba-title" class="rules-section" id="nyumba"><span class="section-number">08</span><h2 data-ja="nyumba：家の特別な扱い" id="nyumba-title">Nyumba: the house</h2><p data-ja="A5・a5はnyumbaの位置です。初めは各側が所有し、6個の石が入っています。特別な状態を失っても、穴の位置や画面上の形は変わりません。">A5 and a5 are the house positions. At the start, each is owned and holds 6 pieces. The position remains a house-shaped pit even after its special status is lost.</p><a class="back-to-top" data-ja="条件・例外を詳しく読む →" data-locale-link="" href="./rules/complete#nyumba">Read the full conditions and examples →</a><a class="back-to-top" data-ja="目次へ戻る ↑" href="#contents">Back to contents ↑</a></section>
+<section aria-labelledby="takasia-title" class="rules-section" id="takasia"><span class="section-number">09</span><h2 data-ja="takasia：次の1手だけの制約" id="takasia-title">Takasia: a one-turn restriction</h2><p data-ja="takasia（タカシア）は、mtajiで相手の次の1手だけ、前列の1穴を制限する規則です。石を奪ったり、その穴への種まき自体を禁止したりする規則ではありません。">Takasia restricts one front-row pit for the opponent’s next mtaji turn only. It does not remove pieces or prevent pieces being sown into that pit.</p><p data-ja="T印の穴から、その手を開始することはできません。最後の1個がT印の穴に入ったら、石を残して手を終えます。">A pit marked T cannot be used to start that turn. If the last piece lands there, leave the pieces and end the move.</p><a class="back-to-top" data-ja="条件・例外を詳しく読む →" data-locale-link="" href="./rules/complete#takasia">Read the full conditions and examples →</a><a class="back-to-top" data-ja="目次へ戻る ↑" href="#contents">Back to contents ↑</a></section>
+<section aria-labelledby="controls-title" class="rules-section" id="controls"><span class="section-number">10</span><h2 data-ja="ゲーム画面の操作と表示" id="controls-title">Use the game screen</h2><ol>
+<li data-ja="コンピュータ対戦または同じ端末での2人対戦を選びます。コンピュータ対戦では強さと先手（South）・後手（North）を選び、START GAMEを押します。">Choose computer or local two-player mode. Against the computer, choose a difficulty and whether you play first (South) or second (North), then press START GAME.</li>
+<li data-ja="光っている穴をタップまたはクリックし、盤の下に出る着手候補を選びます。ゲームが合法な選択肢を示し、種まきを自動で進めます。">Tap or click a highlighted pit, then choose one of the moves displayed below the board. The game shows legal choices and carries out the sowing automatically.</li>
+<li data-ja="HANDは手元に残る石の数、NAMUA／MTAJIは対局の段階です。NEW GAMEは、必要に応じた確認の後に現在の対局を終了し、対局設定へ戻ります。">HAND is the number of pieces still in hand. NAMUA / MTAJI shows the phase. NEW GAME ends the current game and returns to setup after confirmation when needed.</li>
+</ol><a class="back-to-top" data-ja="条件・例外を詳しく読む →" data-locale-link="" href="./rules/complete#controls">Read the full conditions and examples →</a><a class="back-to-top" data-ja="目次へ戻る ↑" href="#contents">Back to contents ↑</a></section>
+<section aria-labelledby="rules-used-title" class="rules-section" id="rules-used"><span class="section-number">11</span><h2 data-ja="このゲームの採用範囲と出典" id="rules-used-title">Rules used here and sources</h2><p data-ja="このブラウザゲームで採用しているルールの図解です。日本語ガイドv0.2.0の、詳細版に記載する固定参照版に基づき、takasiaを適用します。旧棋譜version 1の再生には当時のR-002を使用します。すべての地域・大会に共通する公式ルールブックという位置づけではありません。">This is an illustrated explanation of the rules used by this browser game. It follows the Japanese guide v0.2.0 at the fixed reference in the detailed guide, including takasia. Version 1 game records replay under their original R-002 rules. It is not a claim to be an official rulebook for every region or tournament.</p><p data-ja="出典：bao-la-kiswahili-ja contributors（2026）「Bao la Kiswahili 日本語完全ガイド」v0.2.0。本文はゲーム向けに要約・英訳しています。詳しい出典・利用条件は詳細版をご覧ください。">Based on the Japanese Complete Guide v0.2.0 by bao-la-kiswahili-ja contributors (2026), condensed and translated for this game. See the detailed guide for sources and reuse terms.</p><a class="back-to-top" data-ja="条件・例外を詳しく読む →" data-locale-link="" href="./rules/complete#rules-used">Read the full conditions and examples →</a><a class="back-to-top" data-ja="目次へ戻る ↑" href="#contents">Back to contents ↑</a></section>
+<footer class="rules-footer">
+<nav>
+<a data-ja="ゲームを開く" data-locale-link="" href="./">Open game</a>
+<a href="https://github.com/nkkmd/bao-la-kiswahili" rel="noopener noreferrer" target="_blank">GitHub</a>
+<a data-ja="プライバシーポリシー" data-locale-link="" href="./privacy">Privacy Policy</a>
+</nav>
+<p data-ja="本ページの説明本文・図版：CC BY-SA 4.0。">The text and diagrams on this page: CC BY-SA 4.0.</p>
+</footer>
+</main>
+<dialog aria-label="Enlarged diagram" data-ja-aria-label="拡大した図" id="figure-dialog">
+<div class="zoom-toolbar">
+<span data-ja="横にスクロールして盤面を確認できます。">Scroll sideways to inspect the board.</span>
+<button autofocus="" data-ja="閉じる" type="button">Close</button>
+</div>
+<div aria-label="Scrollable diagram" class="zoom-scroll" data-ja-aria-label="スクロールできる図" role="region" tabindex="0">
+<img alt=""/>
+</div>
+<p class="zoom-caption">
+</p>
+</dialog>
+<script src="./locale.js">
+</script>
+<script src="./rules.js">
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "Bao la Kiswahili / Computer & Local 2-Player",
+  "short_name": "Bao",
+  "description": "Pixel-art Bao la Kiswahili with computer and local two-player modes",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#071011",
+  "theme_color": "#172c2b",
+  "icons": [{ "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

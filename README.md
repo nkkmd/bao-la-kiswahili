@@ -34,6 +34,16 @@ python3 -m http.server 8000 --directory public
 
 簡易HTTPサーバーは拡張子なしURLの解決に対応しないため、ルール・プライバシーのページ遷移とService Workerを含む完全な配信動作は、[配信・運用手順](doc/DEPLOYMENT.md)に示すURL解決に対応した環境で確認してください。
 
+## 開発・検証
+
+Node.js 22を用い、リポジトリのルートで次を実行します。追加のnpmパッケージは不要です。
+
+```sh
+node --test test/*.test.js test/*.test.mjs
+```
+
+[検証ワークフロー](.github/workflows/verify.yml)は構文、回帰試験、独立性を確認します。本番配信や実際の棋譜送信は行いません。ブラウザー・実機での確認は別途必要です。
+
 ## 研究について
 
 第一〜第五世代研究と独立先攻・後攻差追加研究の経過、方法、結果、限界は[研究総合報告書](doc/RESEARCH_REPORT.md)にまとめています。第一〜第四世代の主要研究課程は終了し、第五世代は技術準備不足による凍結中です。標準初期配置の理論的必勝側・公平性は未確定です。
@@ -49,4 +59,4 @@ python3 -m http.server 8000 --directory public
 
 ## ライセンス
 
-プログラムコードは [MIT License](LICENSE) です。ルールの説明本文・図版は CC BY-SA 4.0 です。適用範囲と帰属表示は[ライセンス案内](LICENSES/README.md)を参照してください。
+プログラムコードと独自作成の関連文書は [MIT License](LICENSE) です。ただし、ルールの説明本文・図版は CC BY-SA 4.0 であり、外部資料・引用部分の権利はそれぞれの権利者に帰属します。適用範囲と帰属表示は[ライセンス案内](LICENSES/README.md)を参照してください。

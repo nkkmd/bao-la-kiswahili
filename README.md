@@ -4,6 +4,8 @@ Bao la Kiswahili は、ローカル2人対戦とコンピューター対戦が�
 
 公式公開サイト：[bao-la-kiswahili.cultivationdata.net](https://bao-la-kiswahili.cultivationdata.net/)
 
+アプリのバージョン：`v0.6.1`（本リポジトリのソース上の表記）。
+
 ## 主な機能
 
 - ローカル2人対戦と4段階のコンピューター対戦

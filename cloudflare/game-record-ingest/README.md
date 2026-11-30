@@ -3,7 +3,7 @@
 Bao la Kiswahili の終局棋譜を、利用者の明示同意後に受け付ける Cloudflare Worker です。
 公開ゲーム本体とは独立させ、R2 bucket は private のまま Worker binding からのみ書き込みます。
 
-受信側は棋譜v1・v2をルール版で振り分けます。受信側を新クライアントより先に更新してください。配信方法は[配信・運用手順](../../doc/DEPLOYMENT.md)を参照してください。
+受信側は棋譜v1・v2をルール版で振り分けます。受信側の更新が必要な場合は新クライアントより先に更新してください。既存本番への変更は別途判断し、単なるローカル検証ではデプロイしないでください。配信方法は[配信・運用手順](../../doc/DEPLOYMENT.md)を参照してください。
 
 ## 安全上の境界
 
@@ -63,14 +63,14 @@ Workers Rate Limiting API は Cloudflare location 単位かつ permissive / even
 
 全世界共通の日次上限は、同じ private R2 bucket の`control/daily/YYYY-MM-DD.json`にaccepted countを保持し、R2 conditional `PUT`のETag / `If-None-Match`を使って競合時に再試行する。quota stateを取得・更新できない場合はfail closedで受理しない。
 
-既定500件/日、48 KiB/件、90日retentionをすべて最大まで使った場合でもraw record payloadは概算約2.2 GBである。1件の新規受理につきrecord writeとquota updateの最大2回のClass A operationを使うため、30日で概ね3万Class A operationsが上限となる。
+既定500件/日、48 KiB/件、90日retentionをすべて最大まで使った場合でもraw record payloadは概算約2.2 GBである。競合・再試行などがない場合、1件の新規受理につき棋譜書き込みと日次上限更新の2回のClass A operationを使うため、30日で概ね3万回のClass A operationとなる。失敗、競合時の再試行、その他の操作はこの概算に含まず、厳密な課金上限ではない。
 
 無料枠の仕様が将来変更される可能性があるため、本番開始前と定期運用時にCloudflareの最新limits/pricingを再確認する。
 
 ## Cloudflare 側で必要な作業
 
 1. R2 Standard bucket `bao-game-record-contributions` を作成し、Public Access は無効のままにする。
-2. bucket全体を90日後に削除する lifecycle rule を設定する。
+2. バケット内の保存オブジェクトを作成から90日後に自動削除するライフサイクルルールを設定する（バケット自体を削除しない）。
 3. Turnstile Managed widget を作成し、公開サイトとテストサイトの hostname を登録する。
 4. Worker directory で `TURNSTILE_SECRET_KEY` を secret として登録する。
 5. `wrangler.jsonc` の Origin / Fetch Metadata cross-site exception / hostname / R2 binding / application limits を確認する。
@@ -111,5 +111,5 @@ control/daily/YYYY-MM-DD.json
 
 ## 運用上の位置付け
 
-提供棋譜は Origin・Fetch Metadata・Turnstile・schema・標準初期局面・canonical move・engine replay を通すが、「実在する人が自然にプレイしたこと」までは証明しない。したがって `anonymous/unverified contribution` として扱い、自動学習へ直接投入しない。弱点候補抽出、実戦局面 corpus、回帰検証候補などに利用し、正式な AI 世代昇格は従来どおり管理された試験で判断する。
+提供棋譜は Origin・Fetch Metadata・Turnstile・schema・標準初期局面・canonical move・engine replay を通すが、「実在する人が自然にプレイしたこと」までは証明しない。したがって `anonymous/unverified contribution（匿名・対局者の真正性は未検証の提供棋譜）` として扱い、自動学習へ直接投入しない。弱点候補抽出、実戦局面 corpus、回帰検証候補などに利用し、正式な AI 世代昇格は従来どおり管理された試験で判断する。
 

@@ -1,0 +1,42 @@
+Bao la Kiswahili — 配信用ライセンス表示 / Distribution license notices
+
+Program code and original associated documentation / プログラムコードおよび独自作成の関連文書
+
+MIT License
+
+Copyright (c) 2026 cultivationdata.net
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Rule explanations and illustrations / ルールの説明本文・図版
+
+The rule explanations in rules.html and rules/complete.html (including the reproduced Japanese Complete Guide), and SVG diagrams in assets/rules/ and assets/complete-guide/, are licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0), not MIT.
+図解ルールおよび詳細ガイドの説明本文（収録した日本語完全ガイドを含む）と対応する図版は、MITではなくCC BY-SA 4.0で提供します。
+
+Original work / 原著: Copyright (c) 2026 bao-la-kiswahili-ja contributors, Bao la Kiswahili 日本語完全ガイド.
+Sources / 固定参照:
+https://github.com/nkkmd/bao-la-kiswahili-ja/tree/1179267b1f19b27a2138791253f2cb9cbfe98c14
+https://github.com/nkkmd/bao-la-kiswahili-ja/tree/aad9fda3ffb12c2ca785509951c71ce8a42bef5a
+Adaptation and new illustrations / 翻案・作図: bao-la-kiswahili-game contributors (2026).
+Changes / 変更: condensation, English translation, reordering, implementation-scope annotations, new diagram layouts; HTML conversion, link conversion and heading adjustments for the Japanese Complete Guide.
+本文の要約、英訳、順序変更、実装範囲の明記、図版の新規レイアウト、日本語完全ガイドのHTML化・リンク変換・見出し階層調整。
+License / ライセンス: https://creativecommons.org/licenses/by-sa/4.0/
+Legal code / 条文: https://creativecommons.org/licenses/by-sa/4.0/legalcode
+Keep attribution, the license link and indications of changes; share adaptations under the same license. External references, linked content and quoted materials remain subject to their respective rights holders' terms.
+帰属表示、ライセンスへのリンク、変更の明示を保持し、改変物を同一ライセンスで共有してください。外部資料、リンク先、引用部分の権利は各権利者に帰属します。

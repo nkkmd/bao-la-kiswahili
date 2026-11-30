@@ -49,6 +49,12 @@ test("all local documentation links resolve to tracked files and report anchors"
 });
 
 test("all local page references, fragments, manifest icons and precache paths resolve", () => {
+  const appVersion = read("public/index.html").match(/class="app-version"[^>]*>(v\d+\.\d+\.\d+)<\/span>/)?.[1];
+  assert.equal(appVersion, "v0.6.1");
+  assert.ok(read("README.md").includes("アプリのバージョン：`" + appVersion + "`"));
+  const cacheName = read("public/service-worker.js").match(/const CACHE = "([^"]+)";/)?.[1];
+  assert.equal(cacheName, "bao-la-kiswahili-v61");
+  assert.ok(read("doc/DEPLOYMENT.md").includes("`" + appVersion + "` に対応するキャッシュ識別子は `" + cacheName + "`"));
   const pages = ["/", "/rules", "/rules/complete", "/privacy"];
   for (const route of pages) {
     const p = served(route);

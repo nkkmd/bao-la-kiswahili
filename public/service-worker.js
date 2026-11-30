@@ -1,6 +1,6 @@
 "use strict";
-// Refresh marker: 公開リポジトリ移行に伴う文書リンク更新。
-const CACHE = "bao-la-kiswahili-v60";
+// Refresh marker: アプリのバージョン表記を v0.6.1 に更新。
+const CACHE = "bao-la-kiswahili-v61";
 const FILES = ["./", "./index.html", "./style.css", "./locale.js", "./engine.js", "./ai-weights.js", "./ai.js", "./logic-evaluator.js", "./ai-candidate.js", "./ai-release.js", "./ai-release-worker.js", "./ai-config.js", "./ai-worker.js", "./diagnostics.js", "./review-suggestion.js", "./diagnostic-download.js", "./main.js", "./game-record.js", "./game-record-replay.js", "./game-record-contribution-config.js", "./game-record-contribution.js", "./manifest.webmanifest", "./icon.svg", "./privacy"];
 FILES.push("./engine-r002.js", "./rule-versions.js");
 FILES.push("./rules", "./rules.css", "./rules.js",
